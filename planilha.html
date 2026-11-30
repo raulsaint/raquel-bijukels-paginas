@@ -1,0 +1,185 @@
+<!doctype html>
+<html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover"><style>body{margin:0}img{max-width:100%}[hidden]{display:none!important}</style>
+<title>Planilha de Precificação</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Jost:wght@300;400;500&family=Inter:wght@400;600&display=swap">
+<style>
+/* Layout: página de captura da Bijukels. Coluna central única, tudo centralizado, faixas alternando verde da marca e branco.
+   Espaçamento em uma escala só: 8 / 16 / 24 / 40 / 96. Visual único e claro, de propósito (marca), sem tema escuro. */
+:root {
+  --teal: #0F7C70; --teal-deep: #0A4F48; --white: #FFFFFF; --tint: #EFF5F4;
+  --ink: #12302D; --muted: #4C6562; --line: #C9DAD7;
+  --display: 'Jost', 'Century Gothic', Arial, sans-serif;
+  --text: 'Inter', Arial, Helvetica, sans-serif;
+  --s1: 8px; --s2: 16px; --s3: 24px; --s4: 40px; --s5: clamp(64px, 9vw, 96px);
+  color-scheme: light;
+}
+* { box-sizing: border-box; }
+body { background: var(--white); color: var(--ink); font-family: var(--text); font-size: 18px; line-height: 1.6; text-align: center; }
+h1, h2, h3, p, ul { margin: 0; padding: 0; }
+
+.proto { background: var(--teal-deep); color: var(--white); font-size: 12px; letter-spacing: .12em; text-transform: uppercase; padding: var(--s1) var(--s2); }
+
+/* faixa = fundo de ponta a ponta; wrap = coluna central com o mesmo respiro em todas */
+.band { background: var(--white); color: var(--ink); }
+.band.tint { background: var(--tint); }
+.band.teal { background: var(--teal); color: var(--white); }
+.band.deep { background: var(--teal-deep); color: var(--white); }
+.wrap { max-width: 760px; margin-inline: auto; padding-block: var(--s5); padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px)); display: flex; flex-direction: column; align-items: center; gap: var(--s4); }
+.wrap > * { min-width: 0; max-width: 100%; }
+.head { display: flex; flex-direction: column; align-items: center; gap: var(--s2); }
+
+.brand { font-family: var(--display); font-weight: 300; font-size: 22px; letter-spacing: .32em; text-indent: .32em; text-transform: uppercase; }
+.eyebrow { font-family: var(--display); font-weight: 500; font-size: 14px; letter-spacing: .22em; text-indent: .22em; text-transform: uppercase; color: var(--teal); }
+.teal .eyebrow, .deep .eyebrow { color: var(--white); opacity: .85; }
+h1, h2, h3 { font-family: var(--display); text-wrap: balance; }
+h1 { font-weight: 400; font-size: clamp(34px, 5.6vw, 58px); line-height: 1.12; }
+h2 { font-weight: 400; font-size: clamp(28px, 4vw, 40px); line-height: 1.18; }
+h3 { font-weight: 500; font-size: 22px; line-height: 1.25; }
+.lead { font-size: clamp(17px, 2vw, 20px); color: var(--muted); max-width: 56ch; }
+.teal .lead, .deep .lead { color: var(--white); opacity: .92; }
+.small { font-size: 14px; color: var(--muted); }
+.teal .small, .deep .small { color: var(--white); opacity: .85; }
+
+.btn { display: inline-block; font: 600 17px/1.2 var(--text); padding: 20px 40px; border: 0; border-radius: 999px; background: var(--teal); color: var(--white); text-decoration: none; cursor: pointer; }
+.teal .btn, .deep .btn { background: var(--white); color: var(--teal-deep); }
+.btn:hover { filter: brightness(.94); }
+.btn:focus-visible, input:focus-visible { outline: 3px solid var(--ink); outline-offset: 3px; }
+.deep .btn:focus-visible, .deep input:focus-visible, .teal .btn:focus-visible { outline-color: var(--white); }
+.cta { display: flex; flex-direction: column; align-items: center; gap: var(--s2); }
+
+/* prévia da planilha no topo */
+.sheet { width: 100%; max-width: 520px; background: var(--white); color: var(--ink); border-radius: 16px; padding: var(--s3); display: flex; flex-direction: column; gap: var(--s2); box-shadow: 0 24px 48px rgba(10, 79, 72, .35); }
+.sheet table { width: 100%; border-collapse: collapse; font-variant-numeric: tabular-nums; font-size: 16px; }
+.sheet td { padding: 12px 8px; border-bottom: 1px solid var(--line); text-align: left; }
+.sheet td:last-child { text-align: right; font-weight: 600; }
+.sheet tr.total td { border-bottom: 0; background: var(--tint); color: var(--teal-deep); font-weight: 600; }
+.sheet tr.total td:first-child { border-radius: 8px 0 0 8px; }
+.sheet tr.total td:last-child { border-radius: 0 8px 8px 0; }
+
+.items { list-style: none; width: 100%; max-width: 560px; display: flex; flex-direction: column; gap: var(--s2); }
+.items li { background: var(--tint); border-radius: 12px; padding: var(--s3); }
+
+.grid { width: 100%; display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: var(--s2); }
+.card { background: var(--white); border-radius: 16px; padding: var(--s4) var(--s3); display: flex; flex-direction: column; align-items: center; gap: var(--s1); min-width: 0; }
+.card .k { font-family: var(--display); font-weight: 500; font-size: 13px; letter-spacing: .2em; text-indent: .2em; text-transform: uppercase; color: var(--teal); }
+.card p { color: var(--muted); font-size: 16px; }
+
+.foto { width: 240px; height: 240px; max-width: 100%; border-radius: 50%; object-fit: cover; object-position: center 18%; border: 6px solid var(--tint); }
+.facts { width: 100%; display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: var(--s2); }
+.fact { background: var(--tint); border-radius: 12px; padding: var(--s3); display: flex; flex-direction: column; gap: var(--s1); }
+.fact b { font-family: var(--display); font-weight: 500; font-size: 22px; color: var(--teal-deep); }
+.fact span { font-size: 15px; color: var(--muted); }
+
+form { width: 100%; max-width: 420px; display: flex; flex-direction: column; gap: var(--s2); }
+.field { display: flex; flex-direction: column; gap: var(--s1); }
+label { font-size: 14px; font-weight: 600; }
+input { font: 400 17px var(--text); text-align: center; padding: 18px; border: 0; border-radius: 12px; background: var(--white); color: var(--ink); width: 100%; }
+form .btn { width: 100%; }
+.msg { font-size: 15px; padding: var(--s2); border-radius: 12px; background: var(--white); color: var(--ink); width: 100%; max-width: 420px; }
+@media (prefers-reduced-motion: no-preference) { .btn { transition: filter .15s; } html { scroll-behavior: smooth; } }
+</style>
+
+<div class="proto">Protótipo · página de demonstração · produto ainda não disponível</div>
+
+<section class="band teal">
+  <div class="wrap">
+    <p class="brand">Bijukels</p>
+    <div class="head">
+      <p class="eyebrow">Planilha gratuita da Raquel</p>
+      <h1>Descubra em 10 minutos se você tem lucro em cada peça que vende</h1>
+      <p class="lead">A planilha que eu uso para colocar preço nos produtos das minhas lojas. Você preenche o custo, o frete e as taxas, e ela mostra o preço certo e o lucro que sobra.</p>
+    </div>
+    <div class="cta">
+      <a class="btn" href="#receber">Quero a planilha gratuita</a>
+      <p class="small">Gratuita. Chega no seu WhatsApp na hora.</p>
+    </div>
+    <div class="sheet" aria-label="Exemplo da planilha preenchida">
+      <p class="eyebrow" style="color: var(--teal)">Exemplo · brinco de aço</p>
+      <table>
+        <tr><td>Custo da peça</td><td>R$ 18,00</td></tr>
+        <tr><td>Frete e embalagem</td><td>R$ 3,50</td></tr>
+        <tr><td>Taxa do cartão</td><td>R$ 2,10</td></tr>
+        <tr><td>Preço de venda</td><td>R$ 59,90</td></tr>
+        <tr class="total"><td>Lucro por peça</td><td>R$ 36,30</td></tr>
+      </table>
+    </div>
+  </div>
+</section>
+
+<section class="band">
+  <div class="wrap">
+    <div class="head">
+      <p class="eyebrow">Você se reconhece?</p>
+      <h2>Vender muito e não ver o dinheiro é problema de preço</h2>
+    </div>
+    <ul class="items">
+      <li>Você multiplica o custo por dois e torce para dar certo.</li>
+      <li>Dá desconto no Pix sem saber quanto ainda sobra.</li>
+      <li>Esquece o frete, a embalagem e a taxa da maquininha.</li>
+      <li>Tem medo de aumentar o preço e perder a cliente.</li>
+    </ul>
+  </div>
+</section>
+
+<section class="band tint">
+  <div class="wrap">
+    <div class="head">
+      <p class="eyebrow">O que você recebe</p>
+      <h2>Uma planilha pronta e uma aula curta para usar hoje</h2>
+    </div>
+    <div class="grid">
+      <div class="card"><p class="k">Planilha</p><h3>Preço certo por peça</h3><p>Coloque o custo e ela calcula o preço de venda com a margem que você escolher.</p></div>
+      <div class="card"><p class="k">Planilha</p><h3>Custos que você esquece</h3><p>Frete da compra, embalagem, taxa do cartão, comissão e imposto.</p></div>
+      <div class="card"><p class="k">Planilha</p><h3>Simulador de desconto</h3><p>Veja quanto sobra antes de fazer promoção, Pix ou frete grátis.</p></div>
+      <div class="card"><p class="k">Aula em vídeo</p><h3>Como eu preencho</h3><p>Eu mostro, com um produto real da loja, como uso a planilha no dia a dia.</p></div>
+    </div>
+    <div class="cta">
+      <a class="btn" href="#receber">Quero a planilha gratuita</a>
+    </div>
+  </div>
+</section>
+
+<section class="band">
+  <div class="wrap">
+    <img class="foto" src="raquel.webp" alt="Raquel, dona da Bijukels, na loja" width="240" height="240">
+    <div class="head">
+      <p class="eyebrow">Quem está te entregando</p>
+      <h2>Eu sou a Raquel, dona da Bijukels</h2>
+      <p class="lead">Tenho duas lojas em Águas Formosas, no interior de Minas, e vendo para o Brasil todo pela internet. Aprendi a precificar errando. Essa planilha é o que eu queria ter tido no começo.</p>
+    </div>
+    <div class="facts">
+      <div class="fact"><b>2 lojas físicas</b><span>Bijukels e Bijukels Fashion</span></div>
+      <div class="fact"><b>+115 mil seguidores</b><span>TikTok e Instagram somados</span></div>
+      <div class="fact"><b>Brasil todo</b><span>Venda online pelas redes</span></div>
+    </div>
+  </div>
+</section>
+
+<section class="band deep" id="receber">
+  <div class="wrap">
+    <div class="head">
+      <p class="eyebrow">Receba agora</p>
+      <h2>Para onde eu envio a sua planilha?</h2>
+      <p class="lead">Preencha os dois campos e ela chega no seu WhatsApp.</p>
+    </div>
+    <form id="f">
+      <div class="field">
+        <label for="nome">Seu nome</label>
+        <input id="nome" name="nome" autocomplete="off" placeholder="Como você se chama">
+      </div>
+      <div class="field">
+        <label for="zap">Seu WhatsApp</label>
+        <input id="zap" name="zap" inputmode="tel" autocomplete="off" placeholder="(00) 00000-0000">
+      </div>
+      <button class="btn" type="submit">Receber a planilha</button>
+    </form>
+    <p class="msg" id="m" hidden>Protótipo: na página real, a lojista recebe a planilha no WhatsApp e entra na lista da Raquel. Nenhum dado foi enviado.</p>
+    <p class="small">Seus dados ficam só com a Bijukels.</p>
+    <p class="brand">Bijukels</p>
+  </div>
+</section>
+
+<script>
+document.getElementById('f').addEventListener('submit', function (e) { e.preventDefault(); document.getElementById('m').hidden = false; });
+</script>

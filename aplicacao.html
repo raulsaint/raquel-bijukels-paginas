@@ -1,0 +1,158 @@
+<!doctype html>
+<html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover"><style>body{margin:0}img{max-width:100%}[hidden]{display:none!important}</style>
+<title>Aplicação Mentoria Raquel</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Jost:wght@300;400&family=Inter:wght@400;600&display=swap">
+<style>
+/* Layout: formulário de aplicação, uma pergunta por tela, coluna estreita e centralizada.
+   Identidade da mentoria: preto e branco, letra fina do logo da Bijukels, verde só na barra de progresso. Visual escuro único, de propósito. */
+:root {
+  --bg: #0D0D0D; --panel: #171717; --line: #2E2E2E; --fg: #FFFFFF; --muted: #A9A9A9; --accent: #19A292; --ink: #0D0D0D;
+  --display: 'Jost', 'Century Gothic', Arial, sans-serif; --text: 'Inter', Arial, Helvetica, sans-serif;
+  --s1: 8px; --s2: 16px; --s3: 24px; --s4: 40px;
+  color-scheme: dark;
+}
+* { box-sizing: border-box; }
+html, body { height: 100%; }
+body { background: var(--bg); color: var(--fg); font-family: var(--text); font-size: 17px; line-height: 1.5; }
+h1, p { margin: 0; }
+.proto { background: var(--panel); color: var(--muted); font-size: 11px; letter-spacing: .12em; text-transform: uppercase; text-align: center; padding: var(--s1) var(--s2); }
+.wrap { max-width: 560px; margin-inline: auto; padding-block: var(--s3) var(--s4); padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px)); display: flex; flex-direction: column; gap: var(--s3); }
+
+.quem { display: flex; align-items: center; justify-content: center; gap: 12px; }
+.quem img { width: 44px; height: 44px; border-radius: 50%; object-fit: cover; object-position: center 18%; }
+.quem b { font-family: var(--display); font-weight: 400; font-size: 15px; letter-spacing: .2em; text-transform: uppercase; }
+.trilho { height: 3px; background: var(--line); border-radius: 3px; overflow: hidden; }
+.barra { height: 100%; width: 0; background: var(--accent); }
+
+.passo { display: flex; flex-direction: column; gap: var(--s3); text-align: center; }
+.tag { font-size: 12px; font-weight: 600; letter-spacing: .2em; text-transform: uppercase; color: var(--muted); }
+h1 { font-family: var(--display); font-weight: 300; font-size: clamp(26px, 5vw, 36px); line-height: 1.25; letter-spacing: .01em; text-wrap: balance; }
+.q { font-family: var(--display); font-weight: 300; font-size: clamp(22px, 4.4vw, 28px); line-height: 1.3; text-wrap: balance; display: block; }
+.dica { color: var(--muted); font-size: 15px; }
+.confia { color: var(--muted); font-size: 13px; }
+
+input, textarea { width: 100%; font: 400 18px var(--text); text-align: center; color: var(--fg); background: var(--panel); border: 1px solid var(--line); border-radius: 12px; padding: 18px; resize: none; }
+input::placeholder, textarea::placeholder { color: #6E6E6E; }
+.opcoes { display: flex; flex-direction: column; gap: 12px; }
+.op { width: 100%; font: 400 16px/1.4 var(--text); color: var(--fg); background: var(--panel); border: 1px solid var(--line); border-radius: 12px; padding: 18px; cursor: pointer; text-align: center; }
+.op:hover { border-color: #5A5A5A; }
+.op.sel { background: var(--fg); color: var(--ink); border-color: var(--fg); }
+.erro { min-height: 20px; color: #FF9B8A; font-size: 14px; }
+
+.acoes { display: flex; gap: 12px; }
+.vai { flex: 1; font: 600 16px var(--text); color: var(--ink); background: var(--fg); border: 0; border-radius: 999px; padding: 20px; cursor: pointer; }
+.vai:disabled { opacity: .35; cursor: default; }
+.volta { font: 400 15px var(--text); color: var(--muted); background: transparent; border: 1px solid var(--line); border-radius: 999px; padding: 0 22px; min-height: 58px; cursor: pointer; }
+.acoes.so-volta { justify-content: center; }
+.nota { background: var(--panel); border: 1px solid var(--line); border-radius: 12px; padding: var(--s2); color: var(--muted); font-size: 14px; }
+input:focus-visible, textarea:focus-visible, .op:focus-visible, .vai:focus-visible, .volta:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+@media (prefers-reduced-motion: no-preference) { .barra { transition: width .25s; } }
+</style>
+
+<div class="proto">Protótipo · as respostas não são enviadas</div>
+<div class="wrap">
+  <div class="quem"><img src="raquel.webp" alt=""><b>Raquel da Bijukels</b></div>
+  <div class="trilho"><div class="barra" id="barra"></div></div>
+  <main id="tela"></main>
+</div>
+
+<script>
+// Uma pergunta por tela. tipo: texto | tel | ig | aberta | unica (avança ao tocar) | multi. A última é sempre a da conversa.
+var P = [
+  { id: 'nome', tipo: 'texto', q: 'Como você se chama?', ph: 'Seu nome' },
+  { id: 'whatsapp', tipo: 'tel', q: 'Qual é o seu WhatsApp?', ph: '(33) 99999-9999' },
+  { id: 'instagram', tipo: 'ig', q: 'Qual é o @ da sua loja no Instagram?', dica: 'Se não tiver, escreva "não tenho".', ph: '@sualoja' },
+  { id: 'cidade', tipo: 'texto', q: 'Em que cidade e estado fica a sua loja?', ph: 'Cidade, UF' },
+  { id: 'loja', tipo: 'unica', q: 'Como é a sua loja hoje?', op: ['Só loja física', 'Só online', 'Física e online', 'Ainda vou abrir'] },
+  { id: 'momento', tipo: 'unica', q: 'Qual dessas frases mais parece com o seu momento?', op: [
+    'Minha loja depende de quem passa na porta',
+    'Posto todo dia e quase ninguém chama para comprar',
+    'Vendo bem na cidade e quero vender para fora',
+    'Já vendo online e quero organizar para crescer',
+    'Tenho pedido e não dou conta de atender'] },
+  { id: 'faixa', tipo: 'unica', q: 'Hoje, quanto a sua loja fatura por mês?', op: ['Ainda não faturo', 'Até R$ 10 mil', 'De R$ 10 a 30 mil', 'De R$ 30 a 60 mil', 'De R$ 60 a 100 mil', 'Mais de R$ 100 mil'] },
+  { id: 'tentativas', tipo: 'multi', q: 'O que você já tentou para vender mais?', dica: 'Marque todas que valem para você.', so: 'Nunca fiz nada organizado', op: [
+    'Fiz curso de vendas ou de Instagram', 'Paguei social media ou agência', 'Coloquei dinheiro em anúncio', 'Tentei sozinha e não mantive', 'Nunca fiz nada organizado'] },
+  { id: 'objetivo', tipo: 'aberta', q: 'Em poucas palavras, o que você mais quer resolver na sua loja agora?', ph: 'Escreva aqui' },
+  { id: 'interesse', tipo: 'unica', q: 'Se fizer sentido depois das suas respostas, você topa uma conversa com a equipe da Raquel?', dica: 'É uma conversa para entender o momento da sua loja. Ela não garante vaga: se não for a hora, a gente te fala. A mentoria é individual, com dois encontros.', op: ['Topo, o quanto antes', 'Topo, mas em outra semana', 'Agora não'] }
+];
+var R = {}, passo = -1, tela = document.getElementById('tela'), barra = document.getElementById('barra');
+function esc(s) { return String(s).replace(/[&<>"]/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]; }); }
+function mascara(v) { var d = String(v).replace(/\D/g, '').slice(0, 11); return d.length > 6 ? '(' + d.slice(0, 2) + ') ' + d.slice(2, d.length - 4) + '-' + d.slice(-4) : d.length > 2 ? '(' + d.slice(0, 2) + ') ' + d.slice(2) : d; }
+function ultima(p) { return p === P[P.length - 1]; }
+
+function abertura() {
+  passo = -1; barra.style.width = '0';
+  tela.innerHTML = '<section class="passo"><p class="tag">Mentoria individual · aplicação</p>' +
+    '<h1>Responda algumas perguntas para a Raquel entender a sua loja</h1>' +
+    '<p class="dica">Leva cerca de 2 minutos. Depois, a equipe dela fala com você.</p>' +
+    '<div class="acoes"><button class="vai" id="comeca" type="button">Começar</button></div>' +
+    '<p class="confia">Seus dados não são compartilhados.</p></section>';
+  document.getElementById('comeca').onclick = function () { ir(0); };
+}
+
+function ir(i) {
+  passo = i; window.scrollTo(0, 0);
+  if (i >= P.length) return fim();
+  barra.style.width = Math.round((i + 1) / (P.length + 1) * 100) + '%';
+  var p = P[i], corpo, texto = p.tipo === 'texto' || p.tipo === 'tel' || p.tipo === 'ig';
+  if (p.tipo === 'aberta') corpo = '<textarea id="campo" rows="4" maxlength="500" placeholder="' + esc(p.ph) + '">' + esc(R[p.id] || '') + '</textarea>';
+  else if (texto) corpo = '<input id="campo" ' + (p.tipo === 'tel' ? 'type="tel" inputmode="tel"' : 'type="text"') + ' autocomplete="off" placeholder="' + esc(p.ph) + '" value="' + esc(R[p.id] || '') + '">';
+  else corpo = '<div class="opcoes">' + p.op.map(function (t) {
+    var sel = p.tipo === 'multi' ? (R[p.id] || []).indexOf(t) >= 0 : R[p.id] === t;
+    return '<button type="button" class="op' + (sel ? ' sel' : '') + '" data-v="' + esc(t) + '">' + esc(t) + '</button>'; }).join('') + '</div>';
+  var botao = p.tipo !== 'unica' || ultima(p);
+  tela.innerHTML = '<section class="passo"><label class="q" for="campo">' + esc(p.q) + '</label>' +
+    (p.dica ? '<p class="dica">' + esc(p.dica) + '</p>' : '') + corpo + '<div class="erro" id="erro"></div>' +
+    '<div class="acoes' + (botao ? '' : ' so-volta') + '"><button class="volta" id="volta" type="button">Voltar</button>' +
+    (botao ? '<button class="vai" id="segue" type="button">' + (ultima(p) ? 'Enviar aplicação' : 'Próximo') + '</button>' : '') + '</div></section>';
+  document.getElementById('volta').onclick = function () { if (passo <= 0) abertura(); else ir(passo - 1); };
+  var segue = document.getElementById('segue'), campo = document.getElementById('campo');
+  if (segue) { segue.onclick = confirma; if (!campo) segue.disabled = p.tipo === 'multi' ? !(R[p.id] || []).length : !R[p.id]; }
+  if (campo) {
+    if (p.tipo === 'tel') campo.oninput = function () { campo.value = mascara(campo.value); };
+    if (p.tipo !== 'aberta') campo.onkeydown = function (e) { if (e.key === 'Enter') confirma(); };
+    campo.focus();
+  }
+  Array.prototype.forEach.call(tela.querySelectorAll('.op'), function (b) {
+    b.onclick = function () {
+      var v = b.getAttribute('data-v');
+      if (p.tipo === 'multi') {
+        // "nunca fiz nada" não combina com as outras opções
+        var a = R[p.id] || [];
+        if (v === p.so) a = a.indexOf(v) >= 0 ? [] : [v];
+        else { a = a.filter(function (x) { return x !== p.so; }); a = a.indexOf(v) >= 0 ? a.filter(function (x) { return x !== v; }) : a.concat(v); }
+        R[p.id] = a;
+        Array.prototype.forEach.call(tela.querySelectorAll('.op'), function (x) { x.classList.toggle('sel', a.indexOf(x.getAttribute('data-v')) >= 0); });
+        segue.disabled = !a.length;
+      } else {
+        R[p.id] = v;
+        Array.prototype.forEach.call(tela.querySelectorAll('.op'), function (x) { x.classList.toggle('sel', x === b); });
+        if (ultima(p)) segue.disabled = false; else setTimeout(function () { ir(i + 1); }, 220);
+      }
+    };
+  });
+}
+
+function confirma() {
+  var p = P[passo], campo = document.getElementById('campo'), erro = document.getElementById('erro');
+  if (campo) {
+    var v = campo.value.trim();
+    if (p.tipo === 'tel' && v.replace(/\D/g, '').length < 10) { erro.textContent = 'Confira o número com DDD.'; return; }
+    if (v.length < 2) { erro.textContent = 'Escreva sua resposta para seguir.'; return; }
+    R[p.id] = v;
+  }
+  ir(passo + 1);
+}
+
+function fim() {
+  barra.style.width = '100%';
+  var sim = R.interesse !== 'Agora não';
+  tela.innerHTML = '<section class="passo"><p class="tag">Aplicação recebida</p>' +
+    '<h1>' + esc((R.nome || '').split(' ')[0]) + (sim ? ', a equipe da Raquel vai te chamar no WhatsApp' : ', suas respostas ficaram guardadas') + '</h1>' +
+    '<p class="dica">' + (sim ? 'A conversa serve para entender a sua loja e ver se a mentoria faz sentido agora.' : 'Quando quiser conversar, é só responder a aplicação de novo.') + '</p>' +
+    '<p class="nota">Protótipo: nenhuma resposta foi enviada. Na versão real, as respostas chegam para a equipe, que entra em contato.</p></section>';
+}
+abertura();
+</script>

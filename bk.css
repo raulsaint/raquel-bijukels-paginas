@@ -1,0 +1,82 @@
+/* Estrutura comum das páginas da Raquel: coluna central, tudo centralizado, escala única de espaço (8 / 16 / 24 / 40 / 96).
+   Cada página define a própria identidade (cores, fonte, cantos) nos tokens do seu :root. Visual único e claro, de propósito. */
+* { box-sizing: border-box; }
+body { background: var(--white); color: var(--ink); font-family: var(--text); font-size: 18px; line-height: 1.6; text-align: center; }
+h1, h2, h3, p, ul { margin: 0; padding: 0; }
+
+.proto { background: var(--deep); color: var(--white); font-size: 12px; letter-spacing: .12em; text-transform: uppercase; padding: var(--s1) var(--s2); }
+
+.band { background: var(--white); color: var(--ink); }
+.band.tint { background: var(--tint); }
+.band.hero { background: var(--hero); color: var(--white); }
+.band.deep { background: var(--deep); color: var(--white); }
+.wrap { max-width: 760px; margin-inline: auto; padding-block: var(--s5); padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px)); display: flex; flex-direction: column; align-items: center; gap: var(--s4); }
+.wrap > * { min-width: 0; max-width: 100%; }
+.head { display: flex; flex-direction: column; align-items: center; gap: var(--s2); }
+.cta { display: flex; flex-direction: column; align-items: center; gap: var(--s2); }
+
+.brand { font-family: var(--brand-font); font-weight: 300; font-size: 22px; letter-spacing: .32em; text-indent: .32em; text-transform: uppercase; }
+.eyebrow { font-family: var(--text); font-weight: 600; font-size: 13px; letter-spacing: .2em; text-indent: .2em; text-transform: uppercase; color: var(--accent); }
+.hero .eyebrow, .deep .eyebrow { color: var(--white); opacity: .85; }
+h1, h2, h3 { font-family: var(--display); font-weight: var(--h-weight); text-wrap: balance; }
+h1 { font-size: clamp(34px, 5.6vw, 58px); line-height: 1.1; letter-spacing: var(--h-track); }
+h2 { font-size: clamp(28px, 4vw, 40px); line-height: 1.16; letter-spacing: var(--h-track); }
+h3 { font-size: 22px; line-height: 1.25; }
+.lead { font-size: clamp(17px, 2vw, 20px); color: var(--muted); max-width: 56ch; }
+.hero .lead, .deep .lead { color: var(--white); opacity: .92; }
+.small { font-size: 14px; color: var(--muted); }
+.hero .small, .deep .small { color: var(--white); opacity: .85; }
+
+.btn { display: inline-block; font: 600 17px/1.2 var(--text); padding: 20px 40px; border: 0; border-radius: var(--r-btn); background: var(--accent); color: var(--white); text-decoration: none; cursor: pointer; }
+.hero .btn, .deep .btn { background: var(--white); color: var(--deep); }
+.btn:hover { filter: brightness(.94); }
+.btn:focus-visible, summary:focus-visible { outline: 3px solid var(--ink); outline-offset: 3px; }
+.hero .btn:focus-visible, .deep .btn:focus-visible { outline-color: var(--white); }
+
+.items { list-style: none; width: 100%; max-width: 560px; display: flex; flex-direction: column; gap: var(--s2); }
+.items li { background: var(--tint); border-radius: var(--r); padding: var(--s3); }
+.tint .items li { background: var(--white); }
+.deep .items li, .hero .items li { background: transparent; border: 1px solid rgba(255, 255, 255, .35); }
+
+.grid { width: 100%; display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: var(--s2); }
+.card { background: var(--tint); border-radius: var(--r); padding: var(--s4) var(--s3); display: flex; flex-direction: column; align-items: center; gap: var(--s1); min-width: 0; }
+.tint .card { background: var(--white); }
+.deep .card, .hero .card { background: transparent; border: 1px solid rgba(255, 255, 255, .35); }
+.card .k { font-weight: 600; font-size: 13px; letter-spacing: .18em; text-indent: .18em; text-transform: uppercase; color: var(--accent); }
+.deep .card .k, .hero .card .k { color: var(--white); opacity: .8; }
+.card p { color: var(--muted); font-size: 16px; }
+.deep .card p, .hero .card p { color: var(--white); opacity: .88; }
+
+.quote { font-family: var(--display); font-weight: var(--h-weight); font-size: clamp(24px, 3.4vw, 34px); line-height: 1.25; max-width: 24ch; }
+
+.foto { max-width: 100%; object-fit: cover; object-position: center 18%; }
+.facts { width: 100%; display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: var(--s2); }
+.fact { background: var(--tint); border-radius: var(--r); padding: var(--s3); display: flex; flex-direction: column; gap: var(--s1); }
+.tint .fact { background: var(--white); }
+.fact b { font-family: var(--display); font-weight: var(--h-weight); font-size: 22px; color: var(--ink); }
+.fact span { font-size: 15px; color: var(--muted); }
+
+.offer { width: 100%; max-width: 480px; background: var(--white); color: var(--ink); border-radius: var(--r); padding: var(--s4) var(--s3); display: flex; flex-direction: column; align-items: center; gap: var(--s3); }
+.offer .eyebrow { color: var(--accent); opacity: 1; }
+.offer .small { color: var(--muted); opacity: 1; }
+.offer .btn { background: var(--accent); color: var(--white); width: 100%; }
+.offer .items li { background: var(--tint); border: 0; padding: var(--s2); font-size: 16px; }
+.price { font-family: var(--display); font-weight: var(--h-weight); font-size: clamp(56px, 9vw, 80px); line-height: 1; font-variant-numeric: tabular-nums; }
+.msg { font-size: 15px; padding: var(--s2); border-radius: var(--r); background: var(--white); color: var(--ink); width: 100%; max-width: 480px; }
+.tint .msg, .band:not(.hero):not(.deep):not(.tint) .msg { background: var(--tint); }
+
+.faq { width: 100%; max-width: 560px; display: flex; flex-direction: column; gap: var(--s2); }
+details { background: var(--tint); border-radius: var(--r); padding: var(--s3); }
+.tint details { background: var(--white); }
+summary { font-weight: 600; cursor: pointer; list-style: none; }
+summary::-webkit-details-marker { display: none; }
+details p { color: var(--muted); margin-top: var(--s1); font-size: 16px; }
+@media (prefers-reduced-motion: no-preference) { .btn { transition: filter .15s; } html { scroll-behavior: smooth; } }
+
+/* VSL: espaço do vídeo de vendas, 16:9, com a foto como capa */
+.vsl { position: relative; display: block; width: 100%; max-width: 720px; aspect-ratio: 16 / 9; padding: 0; border: 0; border-radius: var(--r); overflow: hidden; background: rgba(255, 255, 255, .06); border: 1px solid rgba(255, 255, 255, .28); cursor: pointer; }
+.vsl img { width: 100%; height: 100%; object-fit: cover; object-position: center 22%; opacity: .5; }
+.vsl .play { position: absolute; inset: 0; margin: auto; width: 88px; height: 88px; border-radius: 50%; background: var(--white); display: flex; align-items: center; justify-content: center; }
+.vsl .play::after { content: ""; border-left: 26px solid var(--deep); border-top: 16px solid transparent; border-bottom: 16px solid transparent; margin-left: 8px; }
+.vsl .cap { position: absolute; left: 0; right: 0; bottom: 16px; color: var(--white); font: 600 12px var(--text); letter-spacing: .14em; text-transform: uppercase; }
+.vsl:focus-visible { outline: 3px solid var(--white); outline-offset: 3px; }

@@ -1,0 +1,79 @@
+<!doctype html>
+<html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover"><style>body{margin:0}img{max-width:100%}[hidden]{display:none!important}</style>
+<title>Mentoria Raquel Bijukels</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Jost:wght@300;400&family=Inter:wght@400;600&display=swap">
+<style>
+/* Identidade da mentoria: preto e branco, títulos finos em caixa-alta como o logo da Bijukels, verde só no detalhe.
+   Página curta de propósito: o vídeo faz a venda, o resto só tira dúvida e leva à candidatura. */
+:root {
+  --white: #FFFFFF; --ink: #0D0D0D; --muted: #5A5A5A; --tint: #F3F3F3;
+  --hero: #0D0D0D; --deep: #0D0D0D; --accent: #0F7C70;
+  --display: 'Jost', 'Century Gothic', Arial, sans-serif; --text: 'Inter', Arial, Helvetica, sans-serif; --brand-font: 'Jost', Arial, sans-serif;
+  --h-weight: 300; --h-track: .04em; --r: 0px; --r-btn: 999px;
+  --s1: 8px; --s2: 16px; --s3: 24px; --s4: 40px; --s5: clamp(64px, 9vw, 96px);
+  color-scheme: light;
+}
+h1, h2 { text-transform: uppercase; }
+h1 { font-size: clamp(28px, 4.6vw, 46px); line-height: 1.2; }
+h2 { font-size: clamp(24px, 3.4vw, 34px); line-height: 1.25; }
+.fact b { font-weight: 400; }
+</style>
+<link rel="stylesheet" href="bk.css">
+
+<div class="proto">Protótipo · página de demonstração · produto ainda não disponível</div>
+
+<section class="band hero">
+  <div class="wrap">
+    <p class="brand">Raquel da Bijukels</p>
+    <div class="head">
+      <p class="eyebrow">Mentoria individual · vagas por aplicação</p>
+      <h1>Só você e a Raquel, olhando para a sua loja</h1>
+      <p class="lead">Assista ao vídeo antes de se candidatar.</p>
+    </div>
+    <button class="vsl" type="button" id="v" aria-label="Assistir ao vídeo da mentoria">
+      <span class="play"></span>
+      <span class="cap">Vídeo de vendas · espaço reservado</span>
+    </button>
+    <p class="msg" id="mv" hidden>Protótipo: aqui entra o vídeo gravado pela Raquel explicando a mentoria.</p>
+    <div class="cta">
+      <a class="btn" href="aplicacao.html">Quero me candidatar</a>
+      <p class="small">Individual. Dois encontros em 15 dias. Entrada por conversa.</p>
+    </div>
+  </div>
+</section>
+
+<section class="band">
+  <div class="wrap">
+    <div class="head">
+      <p class="eyebrow">Como funciona</p>
+      <h2>Dois encontros, no mesmo mês</h2>
+    </div>
+    <div class="facts">
+      <div class="fact"><b>Um a um</b><span>Só você e a Raquel, ao vivo</span></div>
+      <div class="fact"><b>Encontro 1</b><span>Ela entende a sua loja inteira e te entrega a orientação</span></div>
+      <div class="fact"><b>Encontro 2</b><span>15 dias depois: análise do que você aplicou e fechamento</span></div>
+    </div>
+  </div>
+</section>
+
+<section class="band tint">
+  <div class="wrap">
+    <div class="head">
+      <p class="eyebrow">Como entrar</p>
+      <h2>Três passos até a sua vaga</h2>
+    </div>
+    <ul class="items">
+      <li>Você preenche a aplicação contando sobre a sua loja.</li>
+      <li>A equipe da Raquel conversa com você para entender o seu momento.</li>
+      <li>Se a mentoria for para você, a vaga é confirmada.</li>
+    </ul>
+    <div class="cta">
+      <a class="btn" href="aplicacao.html">Preencher a aplicação</a>
+    </div>
+    <p class="brand">Raquel da Bijukels</p>
+  </div>
+</section>
+
+<script>
+document.getElementById('v').addEventListener('click', function () { document.getElementById('mv').hidden = false; });</script>
