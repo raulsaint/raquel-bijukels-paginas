@@ -10,7 +10,6 @@ html, body { margin: 0; height: 100%; background: #111111; overflow: hidden; }
 #deck { width: 1920px; height: 1080px; position: relative; transform-origin: center center; flex: none; }
 #deck section { position: absolute; inset: 0; box-sizing: border-box; display: none; overflow: hidden; }
 #deck section.on { display: block; }
-#deck section * { margin-top: 0; }
 #deck h1, #deck h2, #deck h3, #deck p, #deck ul, #deck ol { margin-bottom: 0; }
 #deck ul, #deck ol { padding-left: 1.2em; }
 #deck table { border-collapse: collapse; }
@@ -362,5 +361,6 @@ addEventListener('keydown', function (e) { if (e.key === 'ArrowRight' || e.key =
 var x0 = null; addEventListener('touchstart', function (e) { x0 = e.touches[0].clientX; }, { passive: true });
 addEventListener('touchend', function (e) { if (x0 === null) return; var d = e.changedTouches[0].clientX - x0; if (Math.abs(d) > 50) mostra(i + (d < 0 ? 1 : -1)); x0 = null; });
 document.querySelectorAll('#deck a').forEach(function (a) { a.target = '_blank'; a.rel = 'noopener'; });
+addEventListener("hashchange", function () { var n = (parseInt(location.hash.slice(1), 10) || 1) - 1; if (n !== i) mostra(n); });
 addEventListener('resize', escala); escala(); mostra((parseInt(location.hash.slice(1), 10) || 1) - 1);
 </script></body></html>
