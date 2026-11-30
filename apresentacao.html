@@ -10,7 +10,7 @@ html, body { margin: 0; height: 100%; background: #111111; overflow: hidden; }
 #deck { width: 1920px; height: 1080px; position: relative; transform-origin: center center; flex: none; }
 #deck section { position: absolute; inset: 0; box-sizing: border-box; display: none; overflow: hidden; }
 #deck section.on { display: block; }
-#deck h1, #deck h2, #deck h3, #deck p, #deck ul, #deck ol { margin-bottom: 0; }
+:where(#deck) :where(h1, h2, h3, p, ul, ol, table) { margin: 0; }
 #deck ul, #deck ol { padding-left: 1.2em; }
 #deck table { border-collapse: collapse; }
 #deck th, #deck td { padding: .35em .6em; border-bottom: 1px solid #D9D9D9; }
