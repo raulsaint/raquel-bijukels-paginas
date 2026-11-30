@@ -1,0 +1,199 @@
+<!doctype html>
+<html lang="pt-BR"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<title>Plano Raquel Bijukels</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Source+Serif+4:wght@300..700&family=Inter:wght@400;600&display=swap">
+<style>
+html, body { margin: 0; height: 100%; background: #111111; overflow: hidden; }
+#palco { position: fixed; inset: 0; display: flex; align-items: center; justify-content: center; }
+#deck { width: 1920px; height: 1080px; position: relative; transform-origin: center center; flex: none; }
+#deck section { position: absolute; inset: 0; box-sizing: border-box; display: none; overflow: hidden; }
+#deck section.on { display: block; }
+#deck section * { margin-top: 0; }
+#deck h1, #deck h2, #deck h3, #deck p, #deck ul, #deck ol { margin-bottom: 0; }
+#deck ul, #deck ol { padding-left: 1.2em; }
+#deck table { border-collapse: collapse; }
+#deck th, #deck td { padding: .35em .6em; border-bottom: 1px solid #D9D9D9; }
+#deck aside { display: none; }
+#deck a { color: inherit; }
+.nav { position: fixed; bottom: max(12px, env(safe-area-inset-bottom, 0px)); left: 50%; transform: translateX(-50%); display: flex; gap: 8px; align-items: center; background: rgba(0,0,0,.55); color: #fff; font: 600 14px Arial, sans-serif; padding: 6px; border-radius: 999px; z-index: 5; }
+.nav button { font: 600 18px Arial, sans-serif; color: #fff; background: rgba(255,255,255,.12); border: 0; border-radius: 999px; width: 44px; height: 44px; cursor: pointer; }
+.nav span { min-width: 64px; text-align: center; }
+</style>
+<style>
+section { padding: 128px; background: #FFFFFF; color: #0A0A0A; font-family: 'Inter', Arial, sans-serif; }
+section.dark { background: #0A0A0A; color: #FFFFFF; }
+
+h1, h2, h3 { font-family: 'Source Serif 4', Georgia, serif; font-weight: 400; }
+h1 { font-size: 120px; line-height: 1.04; letter-spacing: -2px; }
+h2 { font-size: 68px; line-height: 1.1; letter-spacing: -1px; }
+h3 { font-size: 40px; line-height: 1.15; }
+p { font-size: 32px; line-height: 1.35; }
+ul, ol { font-size: 38px; line-height: 1.35; margin-top: 64px; }
+li { margin-bottom: 32px; }
+.card ul { font-size: 34px; margin-top: 8px; }
+
+.eyebrow { font-size: 24px; font-weight: 600; letter-spacing: 4px; color: #5C5C5C; margin-bottom: 28px; }
+.dark .eyebrow { color: #C7C7C7; }
+.lead { font-size: 36px; color: #5C5C5C; margin-top: 40px; }
+.dark .lead { color: #C7C7C7; }
+.source { font-size: 24px; color: #5C5C5C; margin-top: 40px; }
+
+.cover-title { margin-top: 120px; }
+.cover-by { font-size: 28px; color: #C7C7C7; margin-top: 96px; }
+
+.statement-title { font-size: 100px; line-height: 1.08; letter-spacing: -2px; margin-top: 120px; }
+
+.stats { display: grid; grid-template-columns: 1fr 1fr; gap: 56px 64px; margin-top: 72px; }
+.stat { border-top: 4px solid #0A0A0A; padding-top: 24px; }
+.stat .num { font-family: 'Source Serif 4', Georgia, serif; font-size: 124px; font-weight: 400; line-height: 1.05; letter-spacing: -2px; color: #0A0A0A; }
+.stat .lab { font-size: 32px; color: #5C5C5C; margin-top: 12px; }
+
+.cards { display: flex; gap: 32px; margin-top: 80px; }
+.card { flex: 1; background: #F2F2F2; border: 2px solid #F2F2F2; border-radius: 12px; padding: 48px 48px 64px; }
+.card h3 { font-size: 46px; }
+.card .body { font-size: 34px; color: #5C5C5C; margin-top: 28px; }
+.card .tag { font-size: 24px; font-weight: 600; letter-spacing: 3px; color: #5C5C5C; margin-bottom: 32px; }
+.card .big { font-family: 'Source Serif 4', Georgia, serif; font-size: 104px; font-weight: 400; line-height: 1.05; letter-spacing: -2px; color: #0A0A0A; }
+.card .quote { font-size: 32px; color: #0A0A0A; margin-top: 28px; }
+.card .small { font-size: 24px; color: #5C5C5C; margin-top: 16px; }
+.card.inv { background: #0A0A0A; border-color: #0A0A0A; color: #FFFFFF; }
+.card.inv .tag { color: #C7C7C7; }
+.card.inv .quote { color: #FFFFFF; }
+.card.inv .body { color: #C7C7C7; }
+.card.inv .small { color: #C7C7C7; }
+.card.inv .big { color: #FFFFFF; }
+
+.dark .card { background: #1F1F1F; border-color: #1F1F1F; color: #FFFFFF; }
+.dark .card .tag { color: #C7C7C7; }
+.dark .card .body { color: #C7C7C7; }
+
+.four .card { padding: 40px 32px 56px; }
+.four .card h3 { font-size: 40px; }
+.four .card .price { font-size: 26px; font-weight: 600; letter-spacing: 2px; color: #5C5C5C; margin-bottom: 40px; }
+.four .card.inv .price { color: #C7C7C7; }
+.four .card .body { font-size: 30px; margin-top: 28px; }
+.four .card .link { font-size: 28px; font-weight: 600; margin-top: 28px; color: #0A0A0A; }
+.four .card.inv .link { color: #FFFFFF; margin-top: 20px; }
+
+.grid3 { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 24px; margin-top: 64px; }
+.grid3 .card { padding: 36px 36px 44px; }
+.grid3 .card h3 { font-size: 38px; }
+.grid3 .card .body { font-size: 28px; margin-top: 16px; }
+
+.split { display: flex; gap: 64px; margin-top: 56px; }
+.split .col { flex: 1; }
+.bubbles { display: flex; flex-direction: column; }
+.bubble { align-self: flex-start; font-size: 34px; font-weight: 600; background: #F2F2F2; border: 2px solid #F2F2F2; border-radius: 28px; padding: 18px 32px; margin-bottom: 20px; }
+
+table { width: 100%; font-size: 34px; line-height: 1.5; color: #0A0A0A; margin-top: 72px; }
+th { text-align: left; color: #0A0A0A; }
+.num-col { text-align: right; width: 18%; }
+</style></head><body><div id="palco"><div id="deck">
+<section id="cover" class="dark">
+<p class="eyebrow">PLANO ESTRATÉGICO · 1º DE DEZEMBRO DE 2026</p>
+<h1 class="cover-title">O que você construiu e o que vem agora</h1>
+<p class="lead">Bijukels · Bijukels Fashion · Raquel da Bijukels</p>
+<p class="cover-by">Preparado por Raul</p>
+</section>
+<section id="lojista" class="dark">
+<h2 class="statement-title">A outra dona de loja é quem mais presta atenção em você.</h2>
+<p class="lead">Ela quer saber como você compra, como você vende e como você dá conta.</p>
+</section>
+<section id="dinheiro">
+<p class="eyebrow">LOJA BIJUKELS · VÍDEO COM 839 MIL VIEWS</p>
+<h2>Muita gente perguntou como comprar</h2>
+<div class="split">
+<div class="col bubbles">
+<p class="bubble">“Preço?”</p>
+<p class="bubble">“Como faço pra comprar?”</p>
+<p class="bubble">“Manda o link”</p>
+<p class="bubble">“Quero comprar... como faço”</p>
+</div>
+<div class="col card">
+<p class="tag">O QUE FALTA NO CAMINHO</p>
+<ul>
+<li>Preço no vídeo</li>
+<li>Link direto do produto</li>
+<li>Loja online aberta</li>
+<li>Catálogo pronto para sua vendedora enviar</li>
+</ul>
+</div>
+</div>
+</section>
+<section id="tempo24" class="dark">
+<h2 class="statement-title">Suas lojas já têm equipe. O seu conhecimento ainda não tem estrutura.</h2>
+<p class="lead">Vendedora no WhatsApp, equipe na loja, clientes pelo Brasil. Falta montar o lado em que você ensina outras donas de loja.</p>
+</section>
+<section id="posicao">
+<p class="eyebrow">RAQUEL DA BIJUKELS</p>
+<h2>Uma frase que diz o que você faz e para quem</h2>
+<div class="cards">
+<div class="card">
+<p class="tag">SUA BIO HOJE</p>
+<p class="quote">“Raquel | 28 | Empreendendo a 7 anos. Um pouco de tudo por aqui”</p>
+</div>
+<div class="card inv">
+<p class="tag">PROPOSTA</p>
+<h3>Ensino dona de loja de cidade pequena a vender para o Brasil todo pela internet.</h3>
+</div>
+</div>
+<p class="lead">Instagram público como referência. Conteúdo em quatro linhas: fornecedor, venda online, rotina de loja e imagem.</p>
+</section>
+<section id="divisao">
+<p class="eyebrow">MEU PAPEL</p>
+<h2>O que eu construo com você nos infoprodutos</h2>
+<div class="grid3">
+<div class="card"><h3>Posicionamento</h3><p class="body">Sua frase, sua bio e seu Instagram de referência.</p></div>
+<div class="card"><h3>Produtos e ofertas</h3><p class="body">Do gratuito à mentoria, com nome, preço e promessa.</p></div>
+<div class="card"><h3>Roteiro e gravação</h3><p class="body">Roteiros prontos, direção de gravação e edição.</p></div>
+<div class="card"><h3>Páginas de venda</h3><p class="body">Página, checkout e entrega do produto no ar.</p></div>
+<div class="card"><h3>Tráfego pago</h3><p class="body">Anúncios e funis levando lojistas até a compra.</p></div>
+<div class="card"><h3>Lançamento</h3><p class="body">Calendário, abertura de turmas e leitura dos números.</p></div>
+</div>
+<p class="lead">Você entra com o conhecimento, a imagem e as gravações.</p>
+</section>
+<section id="lojas">
+<p class="eyebrow">AS LOJAS · SE FIZER SENTIDO PARA VOCÊ</p>
+<h2>Onde eu também posso ajudar</h2>
+<div class="cards">
+<div class="card">
+<p class="tag">ATENDIMENTO</p>
+<h3>Mais conversas por dia</h3>
+<p class="body">Catálogo com preço e respostas prontas para sua vendedora atender mais gente em menos tempo.</p>
+</div>
+<div class="card">
+<p class="tag">LOJA ONLINE</p>
+<h3>Venda fora do horário</h3>
+<p class="body">Site de volta com os produtos que mais vendem.</p>
+</div>
+<div class="card">
+<p class="tag">TRÁFEGO PAGO</p>
+<h3>Mais gente chegando</h3>
+<p class="body">Anúncios de acessórios e semijoias para a cidade e região. Depois para o Brasil.</p>
+</div>
+</div>
+<p class="lead">A Bijukels Fashion entra junto: look completo com as duas lojas e divulgação cruzada.</p>
+</section>
+<section id="proximos" class="dark">
+<p class="eyebrow">ONDE A GENTE QUER CHEGAR</p>
+<h2>Raquel da Bijukels como referência para donas de loja</h2>
+<div class="cards">
+<div class="card">
+<p class="tag">AUTORIDADE</p>
+<h3>O nome que a lojista procura</h3>
+<p class="body">Quando o assunto for vender para o Brasil a partir de uma cidade pequena.</p>
+</div>
+<div class="card">
+<p class="tag">PRODUTOS</p>
+<h3>Venda todo dia</h3>
+<p class="body">Planilha, guia, curso e mentoria no ar, sem depender do seu tempo.</p>
+</div>
+<div class="card">
+<p class="tag">LOJAS</p>
+<h3>A prova viva</h3>
+<p class="body">Bijukels e Bijukels Fashion mostrando, na prática, o método que você ensina.</p>
+</div>
+</div>
+<p class="lead">Próximo passo: seu ok para começarmos pelo posicionamento e pelo primeiro produto.</p>
